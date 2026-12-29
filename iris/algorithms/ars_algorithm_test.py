@@ -108,17 +108,17 @@ class AlgorithmTest(tf.test.TestCase, parameterized.TestCase):
       with self.subTest('init-obs-mean'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['mean']),
-            np.asarray(init_state['obs_norm_buffer_data']['mean']),
+            np.asarray(init_state['obs_norm_buffer_data']['mean']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('init-obs-n'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['n']),
-            np.asarray(init_state['obs_norm_buffer_data']['n']),
+            np.asarray(init_state['obs_norm_buffer_data']['n']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('init-obs-std'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['std']),
-            init_state['obs_norm_buffer_data']['std'],
+            init_state['obs_norm_buffer_data']['std'],  # pyrefly: ignore[bad-index]
         )
 
     expected_restore_state = {'params_to_eval': np.array([5.0, 6.0])}
@@ -133,18 +133,18 @@ class AlgorithmTest(tf.test.TestCase, parameterized.TestCase):
         expected_obs_norm_state is not None
         and algo._obs_norm_data_buffer is not None
     ):
-      std = expected_restore_state['obs_norm_state']['std']
+      std = expected_restore_state['obs_norm_state']['std']  # pyrefly: ignore[bad-index]
       var = np.square(std)
       expected_unnorm_var = var * 4
       with self.subTest('restore-obs-mean'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['mean']),
-            np.asarray(expected_restore_state['obs_norm_state']['mean']),
+            np.asarray(expected_restore_state['obs_norm_state']['mean']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('restore-obs-n'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['n']),
-            np.asarray(expected_restore_state['obs_norm_state']['n']),
+            np.asarray(expected_restore_state['obs_norm_state']['n']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('restore-obs-std'):
         self.assertAllClose(

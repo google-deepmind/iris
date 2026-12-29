@@ -240,17 +240,17 @@ class AlgorithmTest(tf.test.TestCase, parameterized.TestCase):
       with self.subTest('init-obs-mean'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['mean']),
-            np.asarray(init_state['obs_norm_buffer_data']['mean']),
+            np.asarray(init_state['obs_norm_buffer_data']['mean']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('init-obs-n'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['n']),
-            np.asarray(init_state['obs_norm_buffer_data']['n']),
+            np.asarray(init_state['obs_norm_buffer_data']['n']),  # pyrefly: ignore[bad-index]
         )
       with self.subTest('init-obs-std'):
         self.assertAllClose(
             np.asarray(algo._obs_norm_data_buffer.data['std']),
-            init_state['obs_norm_buffer_data']['std'],
+            init_state['obs_norm_buffer_data']['std'],  # pyrefly: ignore[bad-index]
         )
 
     algo.restore_state_from_checkpoint(state)

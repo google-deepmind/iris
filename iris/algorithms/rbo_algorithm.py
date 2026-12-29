@@ -93,7 +93,7 @@ class RBO(ars_algorithm.AugmentedRandomSearch):
     gradient = np.reshape(gradient, (len(gradient[0])))
 
     # Apply gradients
-    self._opt_params += self._step_size * gradient
+    self._opt_params += self._step_size * gradient  # pyrefly: ignore[bad-assignment]
 
     # Update the observation buffer
     if self._obs_norm_data_buffer is not None:
